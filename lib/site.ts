@@ -19,3 +19,6 @@ export const LINKS: { label: string; href: string }[] = [
 ];
 
 export const SHOW_NOTES = false;
+
+// The paper/space switch in the header. Hidden until the colouring is settled.
+export const SHOW_THEME_TOGGLE = false;

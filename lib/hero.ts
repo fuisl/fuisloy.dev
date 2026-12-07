@@ -4,19 +4,16 @@
 // frame is just a few multiply-adds per pixel; the time terms are folded in
 // with the angle-addition identities.
 
+import { BAYER4 as BAYER, DITHER_SPACE, packPalette } from "@/lib/palette";
+
 export type TrailPoint = { x: number; y: number; life: number };
 
-const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
-const PAL = [[11, 13, 20], [22, 34, 92], [42, 72, 190], [232, 116, 44]];
 // Gaussians are skipped once their exponent passes this (exp(-24) ≈ 4e-11).
 const CUT = 24;
 // A trail blob only reaches this far (normalised height units) before it is negligible.
 const TRAIL_R = 0.2;
 
-const littleEndian = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
-const PACKED = Uint32Array.from(PAL, ([r, g, b]) =>
-  littleEndian ? ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0 : ((r << 24) | (g << 16) | (b << 8) | 255) >>> 0,
-);
+const PACKED = packPalette(DITHER_SPACE);
 
 export function createHero(w: number, h: number) {
   const n = w * h, asp = w / h;

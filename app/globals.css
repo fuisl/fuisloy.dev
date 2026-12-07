@@ -1,12 +1,22 @@
+/* Two grounds, two working colours. Mirrors lib/palette.ts. */
 :root {
+  /* space ground */
   --space: #0b0d14;
   --cream: #ede6d6;
-  --ember: #e8742c;
+  --hi: #f4eee0;
+  --moon: #a9b4d6;
+  --space-faint: #6a7396;
+  --space-line: #2a3250;
+  /* paper ground */
   --paper: #e9e1cf;
   --ink: #1b1a17;
   --muted: #55503f;
   --faint: #7a705a;
   --line: #c9bea3;
+  /* working colours */
+  --indigo: #16225c;
+  --cobalt: #2a48be;
+  --ember: #e8742c;
 }
 :root[data-theme="night"] {
   --paper: #0f121b;
@@ -58,7 +68,7 @@ button { font: inherit; color: inherit; }
 .intro { position: relative; height: 400svh; background: var(--space); }
 .hero { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; cursor: crosshair; touch-action: pan-y; }
 .hero-word { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 24px; pointer-events: none; text-align: center; }
-.hero-word h1 { margin: 0; font-weight: 400; font-size: clamp(40px, 6.2vw, 88px); line-height: 1.05; letter-spacing: -.01em; color: #f4eee0; }
+.hero-word h1 { margin: 0; font-weight: 400; font-size: clamp(40px, 6.2vw, 88px); line-height: 1.05; letter-spacing: -.01em; color: var(--hi); }
 .weave { animation: weave .333s steps(1) infinite; }
 @keyframes weave { 0% { transform: translate(0, 0) } 25% { transform: translate(.5px, -.6px) } 50% { transform: translate(-.4px, .3px) } 75% { transform: translate(.2px, .6px) } }
 
@@ -66,10 +76,36 @@ button { font: inherit; color: inherit; }
 .wrap { position: relative; max-width: 1280px; margin: 0 auto; }
 .notes { padding: 40px clamp(20px, 3vw, 40px) 120px; }
 
-.foot { background: var(--space); padding: 96px clamp(20px, 3vw, 40px) 64px; }
-.foot nav { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px 40px; font-size: clamp(22px, 2.4vw, 28px); }
-.foot a { color: var(--cream); }
-.foot a:hover { color: var(--ember); }
+/* contact */
+.contact { min-height: 100svh; display: grid; align-items: center; padding: 112px clamp(20px, 3vw, 40px) 64px; background: var(--space); }
+.contact-in {
+  width: 100%; display: grid; gap: 0 clamp(32px, 6vw, 96px); align-items: end;
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(40vw, 480px));
+  grid-template-areas: "name pic" "links pic";
+}
+.contact-name { grid-area: name; }
+.contact-pic { grid-area: pic; align-self: center; }
+.contact-text { grid-area: links; max-width: 640px; align-self: start; }
+.portrait {
+  position: relative; overflow: hidden; aspect-ratio: 4 / 5; width: 100%;
+  background: var(--space); cursor: crosshair; touch-action: pan-y;
+}
+.portrait canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
+@media (max-width: 760px) {
+  .contact-in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "name" "pic" "links"; }
+  .contact-pic { width: min(100%, 420px); margin: 0 0 32px; }
+  .contact-sub { margin-bottom: 28px; }
+}
+.contact h1 { margin: 0; font-weight: 400; font-size: clamp(40px, 6.2vw, 88px); line-height: 1.05; letter-spacing: -.01em; color: var(--hi); }
+.contact-sub { margin: 16px 0 clamp(32px, 6svh, 56px); font-size: clamp(17px, 1.6vw, 20px); line-height: 1.4; color: var(--moon); }
+.contact-links { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--space-line); }
+.contact-links a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px;
+  min-height: 44px; padding: 14px 0; border-top: 1px solid var(--space-line); text-decoration: none;
+}
+.cl-label { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.15; }
+.cl-addr { font-family: var(--font-mono), monospace; font-size: 13px; letter-spacing: .02em; color: var(--space-faint); }
+.contact-links a:hover .cl-label, .contact-links a:focus-visible .cl-label { color: var(--ember); }
 
 @media (prefers-reduced-motion: reduce) {
   .weave, .leak { animation: none; }

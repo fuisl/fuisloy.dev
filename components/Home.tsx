@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createHero, type TrailPoint } from "@/lib/hero";
-import { LINKS, SHOW_NOTES, WORDS } from "@/lib/site";
+import { SHOW_NOTES, WORDS } from "@/lib/site";
+import Bar from "@/components/Bar";
 
 const clamp = (x: number, a: number, b: number) => (x < a ? a : x > b ? b : x);
 // Cap the hero at ~60 fps so 120/144 Hz screens don't pay double.
@@ -16,8 +17,6 @@ function progress(el: HTMLElement | null) {
 }
 
 export default function Home() {
-  const [night, setNight] = useState(false);
-  const [leak, setLeak] = useState(false);
   const [word, setWord] = useState(0);
 
   const introRef = useRef<HTMLElement>(null);
@@ -28,13 +27,7 @@ export default function Home() {
 
   useEffect(() => {
     reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const saved = localStorage.getItem("night");
-    if (saved === "1") setNight(true);
   }, []);
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = night ? "night" : "day";
-  }, [night]);
 
   // Scroll drives the intro words.
   useEffect(() => {
@@ -96,29 +89,9 @@ export default function Home() {
     if (trail.current.length > 24) trail.current.shift();
   }, []);
 
-  const toggleNight = () => {
-    const next = !night;
-    setNight(next);
-    try { localStorage.setItem("night", next ? "1" : "0"); } catch {}
-    if (!reduce.current) { setLeak(true); setTimeout(() => setLeak(false), 650); }
-  };
-
-  const links = LINKS.filter((l) => l.href);
-
   return (
     <div className="page">
-      {leak && <div className="leak" aria-hidden="true" />}
-
-      <header className="bar">
-        <a href="#top">james</a>
-        <nav>
-          {SHOW_NOTES && <a href="#notes">notes</a>}
-          <a href="#contact">contact</a>
-          <button onClick={toggleNight} aria-pressed={night} aria-label="Switch between paper and space">
-            {night ? "☼" : "☾"}
-          </button>
-        </nav>
-      </header>
+      <Bar />
 
       <section id="top" ref={introRef} className="intro">
         <div className="stage">
@@ -134,14 +107,6 @@ export default function Home() {
           <div className="wrap"><h2>Notes</h2></div>
         </section>
       )}
-
-      <footer id="contact" className="foot">
-        <nav aria-label="Links">
-          {links.map((l) => (
-            <a key={l.label} href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">{l.label}</a>
-          ))}
-        </nav>
-      </footer>
     </div>
   );
 }
