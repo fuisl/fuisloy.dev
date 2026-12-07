@@ -10,12 +10,12 @@ export const WORDS = [
   "Mostly, I make cool stuff.",
 ];
 
-// Leave a link as "" to hide it from the footer.
-export const LINKS: { label: string; href: string }[] = [
-  { label: "CV", href: "" }, // e.g. "/cv.pdf" — put the file in /public
-  { label: "LinkedIn", href: "" },
-  { label: "GitHub", href: "https://github.com/fuisl" },
-  { label: "Instagram", href: "" },
+// Contact links, in order. Leave a link as "" to hide it.
+export const LINKS: { label: string; href: string; icon: "github" | "linkedin" | "instagram" | "cv" }[] = [
+  { label: "GitHub", href: "https://github.com/fuisl", icon: "github" },
+  { label: "LinkedIn", href: "", icon: "linkedin" }, // e.g. "https://www.linkedin.com/in/<you>/"
+  { label: "Instagram", href: "", icon: "instagram" }, // e.g. "https://www.instagram.com/<you>/"
+  { label: "CV", href: "", icon: "cv" }, // e.g. "/cv.pdf": put the file in /public
 ];
 
 export const SHOW_NOTES = false;

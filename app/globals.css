@@ -77,36 +77,53 @@ button { font: inherit; color: inherit; }
 .notes { padding: 40px clamp(20px, 3vw, 40px) 120px; }
 
 /* contact */
-.contact { min-height: 100svh; display: grid; align-items: center; padding: 112px clamp(20px, 3vw, 40px) 64px; background: var(--space); }
+.contact { min-height: 100svh; display: grid; align-items: center; padding: 112px clamp(20px, 3vw, 40px) 64px; background: var(--space); overflow-x: clip; }
 .contact-in {
   width: 100%; display: grid; gap: 0 clamp(32px, 6vw, 96px); align-items: end;
   grid-template-columns: minmax(0, 1fr) minmax(0, min(40vw, 480px));
   grid-template-areas: "name pic" "links pic";
 }
-.contact-name { grid-area: name; }
+.contact-name { grid-area: name; position: relative; z-index: 1; }
 .contact-pic { grid-area: pic; align-self: center; }
-.contact-text { grid-area: links; max-width: 640px; align-self: start; }
-.portrait {
-  position: relative; overflow: hidden; aspect-ratio: 4 / 5; width: 100%;
-  background: var(--space); cursor: crosshair; touch-action: pan-y;
-}
-.portrait canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
-@media (max-width: 760px) {
-  .contact-in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "name" "pic" "links"; }
-  .contact-pic { width: min(100%, 420px); margin: 0 0 32px; }
-  .contact-sub { margin-bottom: 28px; }
-}
+.contact-text { grid-area: links; max-width: 520px; align-self: start; position: relative; z-index: 1; }
 .contact h1 { margin: 0; font-weight: 400; font-size: clamp(40px, 6.2vw, 88px); line-height: 1.05; letter-spacing: -.01em; color: var(--hi); }
 .contact-sub { margin: 16px 0 clamp(32px, 6svh, 56px); font-size: clamp(17px, 1.6vw, 20px); line-height: 1.4; color: var(--moon); }
 .contact-links { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--space-line); }
 .contact-links a {
-  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px;
-  min-height: 44px; padding: 14px 0; border-top: 1px solid var(--space-line); text-decoration: none;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px;
+  min-height: 48px; padding: 10px 0; border-top: 1px solid var(--space-line); text-decoration: none;
 }
-.cl-label { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.15; }
+.cl-label { display: inline-flex; align-items: center; gap: 12px; font-size: 17px; line-height: 1.2; }
+.cl-label svg { flex: none; color: var(--moon); }
 .cl-addr { font-family: var(--font-mono), monospace; font-size: 13px; letter-spacing: .02em; color: var(--space-faint); }
-.contact-links a:hover .cl-label, .contact-links a:focus-visible .cl-label { color: var(--ember); }
+.contact-links a:hover .cl-label, .contact-links a:focus-visible .cl-label,
+.contact-links a:hover .cl-label svg, .contact-links a:focus-visible .cl-label svg { color: var(--ember); }
+.portrait { position: relative; aspect-ratio: 4 / 5; width: 100%; cursor: crosshair; touch-action: pan-y; }
+.portrait canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; pointer-events: none; }
+@media (max-width: 760px) {
+  .contact-in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "name" "pic" "links"; }
+  .contact-pic { width: min(100%, 420px); margin: 24px 0 64px; }
+  .contact-sub { margin-bottom: 28px; }
+}
+
+/* contact juice: stepped entrance, a hop on the logo and a colour-split on hover */
+.contact-sub, .contact-links li { animation: step-in .42s steps(4) both; }
+.contact-name h1 { animation: step-in .42s steps(4) both, weave .333s steps(1) .42s infinite; }
+.contact-sub { animation-delay: .12s; }
+.contact-links li { animation-delay: .3s; }
+.contact-links li:nth-child(2) { animation-delay: .38s; }
+.contact-links li:nth-child(3) { animation-delay: .46s; }
+.contact-links li:nth-child(4) { animation-delay: .54s; }
+@keyframes step-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.contact-links a:hover .cl-label svg, .contact-links a:focus-visible .cl-label svg { animation: hop .25s steps(2); }
+@keyframes hop { 50% { transform: translateY(-3px); } }
+.contact-links a:hover .cl-addr, .contact-links a:focus-visible .cl-addr { color: var(--moon); animation: split .3s steps(3); }
+@keyframes split {
+  0% { text-shadow: 3px 0 var(--ember), -3px 0 var(--cobalt); transform: translateX(-2px); }
+  66% { text-shadow: 1px 0 var(--ember), -1px 0 var(--cobalt); transform: translateX(1px); }
+  100% { text-shadow: none; transform: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .weave, .leak { animation: none; }
+  .weave, .leak, .contact-name h1, .contact-sub, .contact-links li, .cl-addr, .cl-label svg { animation: none !important; }
 }

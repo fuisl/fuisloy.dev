@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Bar from "@/components/Bar";
+import Icon from "@/components/Icon";
 import Portrait from "@/components/Portrait";
 import { LINKS } from "@/lib/site";
 
@@ -19,7 +20,7 @@ export default function Contact() {
       <main className="contact">
         <div className="wrap contact-in">
           <div className="contact-name">
-            <h1>James Tran</h1>
+            <h1 className="weave">James Tran</h1>
             <p className="contact-sub">Trần Hải Dương. Researcher, teacher and builder.</p>
           </div>
           <div className="contact-pic">
@@ -30,7 +31,7 @@ export default function Contact() {
               {links.map((l) => (
                 <li key={l.label}>
                   <a href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
-                    <span className="cl-label">{l.label}</span>
+                    <span className="cl-label"><Icon name={l.icon} />{l.label}</span>
                     <span className="cl-addr">{shown(l.href)}</span>
                   </a>
                 </li>
